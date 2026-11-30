@@ -5,9 +5,10 @@ from pyscf.tools import cubegen
 
 from script_utils import DATA_DIR, MOLECULE_NAMES, load_pyscf_mol
 
-ACTIVE_SPACE = "8e8o"
+ACTIVE_SPACE = "6e6o"
 GRID_POINTS = 80
 VISUALISE_DIR = DATA_DIR / "visualise"
+BASIS = "cc-pVDZ"
 
 
 def get_frontier_orbitals(mf):
@@ -25,8 +26,8 @@ def get_frontier_orbitals(mf):
 
 
 def generate_molecule_orbitals(molecule_name):
-    mf = load_pyscf_mol(molecule_name, ACTIVE_SPACE)
-    output_dir = VISUALISE_DIR / molecule_name
+    mf = load_pyscf_mol(molecule_name, ACTIVE_SPACE, BASIS)
+    output_dir = VISUALISE_DIR / BASIS / molecule_name
     output_dir.mkdir(parents=True, exist_ok=True)
 
     for orbital_label, mo_index in get_frontier_orbitals(mf).items():
