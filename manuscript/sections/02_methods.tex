@@ -10,8 +10,8 @@
 \end{figure}
 
 The dataset used in this study comprised 28 closed-shell organic molecules from Thiel's excited-state benchmark set \cite{thiels2008benchmark}. 
-These molecules were selected to cover the most important chromophores in organic photochemistry, comprising hydrocarbons, heterocycles, carbonyls, amides and nucleobases (Figure~\ref{fig:benchmark-molecules}).
-The published Cartesian nuclear coordinates were referenced directly and used without further optimization. 
+These molecules were selected to cover the most important chromophore substructures in organic photochemistry, comprising hydrocarbons, heterocycles, carbonyls, amides and nucleobases (Figure~\ref{fig:benchmark-molecules}).
+The published Cartesian nuclear coordinates in the original paper were referenced directly and used without further optimization. 
 
 For each molecule, Restricted Hartree-Fock (RHF) calculations were performed using PySCF \cite{pyscf2018,pyscf2020} with the STO-3G basis set. The respective optimized canonical molecular orbitals were used throughout the study.
 Active spaces (denoted $n_{\mathrm{elec}} e\, n_{\mathrm{orb}} o$) comprised the $n_{\mathrm{elec}} / 2$ occupied molecular spatial orbitals closest to the $\mathrm{HOMO}$ (inclusive) and the $n_{\mathrm{orb}} - n_{\mathrm{elec}} / 2$ virtual molecular spatial orbitals closest to the $\mathrm{LUMO}$ (inclusive). For example, a $6e6o$ active space is defined as $\mathrm{HOMO}-2$, $\mathrm{HOMO}-1$, $\mathrm{HOMO}$, $\mathrm{LUMO}$, $\mathrm{LUMO}+1$ and $\mathrm{LUMO}+2$ in this study. The remaining occupied orbitals were treated as frozen and doubly occupied, while the remaining virtual orbitals were excluded from calculations. 
@@ -46,7 +46,7 @@ Unless otherwise stated, all UCC operators were implemented using the first-orde
 
 The VQE-optimized ground-state circuits were then used as the reference states for QSE calculations. 
 As introduced above, QSE constructs a trial subspace by applying a set of expansion operators to the reference state. Following the original QSE formulation \cite{mcclean2017qse}, we restricted the expansion operator pool to one-body fermionic operators. 
-To enable a spin-resolved analysis of the excited-state spectrum, these operators were further spin adapted to construct separate singlet and triplet operator pools. This allows low-lying singlet and triplet states to be targeted and analyzed independently. 
+To enable a spin-resolved analysis of the excited-state spectrum, these operators were further spin-adapted to construct separate singlet and triplet operator pools. This allows low-lying singlet and triplet states to be targeted and analyzed independently. 
 
 The singlet operator pool, $\mathcal{O}^{S}$, was defined as
 

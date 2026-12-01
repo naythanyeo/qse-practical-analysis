@@ -1,10 +1,7 @@
 % PARA 1A: Electronic Structure and Challenges
 Electronic-structure calculations provide a fundamental framework for predicting molecular properties, exploring chemical reactivity, and screening chemical space, complementing experimental approaches across a broad range of chemical research \cite{blum2024ESRoadmap,Marzari2021ESApplications,Burke2012DFTReview}. 
-At their core, electronic-structure methods seek to describe the many-electron quantum state of a molecule.
-The many-electron wavefunction resides in a Hilbert space whose dimension grows combinatorially with the number of electrons and orbitals. 
-In a direct classical representation, this requires explicitly storing and manipulating an exponentially growing number of wavefunction amplitudes, making exact wavefunction treatments computationally prohibitive for large systems \cite{blum2024ESRoadmap, Graf2025QuantumChemistryScaling}. 
-Alternative non-wavefunction-based approaches, such as Density Functional Approximations (DFAs), offer favorable polynomial scaling and have achieved broad success across chemical applications. 
-However, their accuracy is less reliable in strongly correlated regimes, where substantial multiconfigurational character becomes important \cite{Burke2012DFTReview,Marzari2021ESApplications,Vuckovic2023DFTChallengesReview, Graf2025QuantumChemistryScaling}.
+However, the exponentially growing dimensionality of the many electron Hilbert space renders systematically accurate wavefunction-based methods computationally prohibitive as system size increases. \cite{blum2024ESRoadmap, Graf2025QuantumChemistryScaling}. 
+Density functional approximations (DFAs) offer a practical alternative with favourable polynomial scaling and have achieved remarkable success for a broad range of predominantly single-reference chemical systems. Nevertheless, their accuracy is not uniformly reliable in strongly correlated regimes, where multiple electronic configurations contribute significantly to the wavefunction \cite{Burke2012DFTReview,Marzari2021ESApplications,Vuckovic2023DFTChallengesReview, Graf2025QuantumChemistryScaling}.
 
 % PARA 1B: 
 Quantum computing offers a fundamentally different approach to electronic-structure simulation by providing a native representation of quantum many-body states. 
@@ -23,7 +20,7 @@ Quantum algorithms may therefore help extend accurate excited-state calculations
 The current generation of quantum hardware, albeit rapidly advancing, remains constrained by imperfect gate operations and limited coherent circuit depth \cite{Fauseweh2024QuantumHardwareReview, Ransford2026QuantinuumHelios, Acharya2025GoogleWillow}.
 These limitations have motivated hybrid quantum-classical algorithms that use quantum processors for state preparation and measurement, while delegating parameter optimization and post-processing to classical hardware. Among the most prominent is the Variational Quantum Eigensolver (VQE), which minimizes the expectation value of the Hamiltonian to approximate the lowest-energy state accessible to a chosen ansatz \cite{McArdle2020QuantumComputingChemistryReview, Cao2019QCforQCReview, Kumar2025VQEReview}.
 Quantum Subspace Methods (QSM) provide a complementary strategy by projecting the full eigenvalue problem onto a compact trial subspace. 
-If the chosen subspace accurately captures the low-energy manifold, the ground and low-lying excited state solutions can be recovered without diagonalizing the full many-body Hamiltonian \cite{Motta2024QSMReview}. 
+If the chosen subspace accurately captures the low-energy manifold, the ground and low-lying excited state solutions can be recovered, to chemical accuracy, without diagonalizing the full many-body Hamiltonian \cite{Motta2024QSMReview}. 
 
 % PARA 4: Formalisation of QSE
 Quantum Subspace Expansion (QSE), introduced by McClean et al. \cite{mcclean2017qse}, is a popular operator-generated realization of this framework. 

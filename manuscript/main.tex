@@ -13,7 +13,6 @@
 \title{\ManuscriptTitle}
 \author[\ManuscriptAffiliationIndex]{\ManuscriptAuthorOne}
 \author[\ManuscriptAffiliationIndex]{\ManuscriptAuthorTwo}
-\author[\ManuscriptAffiliationIndex]{\ManuscriptAuthorThree}
 \affil[\ManuscriptAffiliationIndex]{\ManuscriptAffiliationOne}
 \date{Corresponding author: \CorrespondingAuthorEmail}
 
@@ -22,20 +21,8 @@
 \maketitle
 
 \begin{abstract}
-Accurate treatment of excited states remains challenging for classical electronic-structure methods because the underlying many-electron state grows exponentially with system size. 
-By contrast, quantum computers provide a compact representation of many-electron states using qubits, motivating quantum algorithms for excited-state calculations with potentially more favorable resource scaling. 
-One such algorithm is Quantum Subspace Expansion (QSE), which applies expansion operators to a variational reference state to construct a reduced subspace in which multiple electronic states are obtained.
-In this work, we systematically assess the practical performance of QSE for low-lying electronic states across 28 organic molecules from the Thiel benchmark set. 
-Using statevector simulations, we first examine the representability of the method for low-lying states. 
-We find that QSE errors depend strongly on the target state, active space, and molecular electronic structure, with multiconfigurational character emerging as an important factor governing representability.
-In several cases, the one-body QSE subspace is unable to adequately represent the target states, revealing a clear representability gap.
-We then analyze the overlap matrix underlying the QSE generalized eigenvalue problem and show that weakly supported eigenmodes drive numerical instability, yet cannot be discarded indiscriminately without degrading spectral accuracy. 
-Under finite-shot sampling, the resulting energy errors follow an empirical scaling of approximately $n_{\mathrm{orb}}^2/\sqrt{N_{\mathrm{shots}}}$. 
-Combined with the observed growth in measurement groups, this yields an total measurement cost of approximately $\mathcal{O}(n_{\mathrm{orb}}^{11})$ for constant accuracy under the present direct-estimation protocol. 
-Addressing the representability limitation by introducing explicit double-excitation operators substantialy improves challenging excited states, but further increases the size of the operator space and associated measurement burden.
-This exposes a central tension in QSE, in which increasing subspace expressively can improve representability while exacerbating numerical instability and measurement cost.
-Encouragingly, we find that the projected matrices exhibit recurring structural patterns, while the finite-shot perturbations in the Hamiltonian and overlap matrices show nontrivial covariance, suggesting opportunities for more efficient structure-aware measurement and reconstruction strategies. 
-Overall, our results provide an assessment of QSE across chemically diverse molecules, identifying present limitations while highlighting potential routes toward more practical future implementations.
+Accurate treatment of excited states remains challenging for classical electronic-structure methods, motivating quantum algorithms that may provide more favorable resource scaling. We systematically assess the practical performance of Quantum Subspace Expansion (QSE) for low-lying electronic states across 28 organic molecules from the Thiel benchmark set. Statevector simulations reveal that QSE representability depends strongly on the target state, active space, and molecular electronic structure, with multiconfigurational character emerging as an important factor. In several cases, the one-body QSE subspace cannot adequately represent the target states, while explicit double-excitation operators improve representability at the cost of a larger operator space. Analysis of the QSE overlap matrix shows that although eigenmodes with small eigenvalues drive numerical instability, they cannot be discarded indiscriminately without compromising spectral accuracy. Under finite-shot sampling, energy errors exhibit an empirical scaling of approximately $n_{\mathrm{orb}}^2/\sqrt{N_{\mathrm{shots}}}$, which, combined with the growth in measurement groups, yields a total measurement cost of approximately $\mathcal{O}(n_{\mathrm{orb}}^{11})$ for constant accuracy under our direct-estimation protocol. These results expose a central tension between representability, numerical stability, and measurement cost. Encouragingly, we find that the projected matrices exhibit recurring structural patterns, while the finite-shot perturbations in the Hamiltonian and overlap matrices show nontrivial covariance,
+suggesting opportunities for more efficient structure-aware measurement and reconstruction strategies. Overall, our results provide an assessment of QSE across chemically-relevant organic molecules, identifying present limitations while highlighting potential routes toward more practical future implementations.
 
 
 \end{abstract}
@@ -75,12 +62,13 @@ OV, Occupied-to-Virtual.
 \input{sections/04_conclusion}
 
 \section*{Acknowledgements}
-N Z. X. Yeo, Z. C. Wong and S. J. Ang are supported by the National Research Foundation, Singapore through the National Quantum Office, hosted in A*STAR, under its Quantum Engineering Programme 3.0 Funding Initiative (W24Q3D0002).
+N Z. X. Yeo and S. J. Ang are supported by the National Research Foundation, Singapore through the National Quantum Office, hosted in A*STAR, under its Quantum Engineering Programme 3.0 Funding Initiative (W24Q3D0002). We thank Dr. Zi Cheng Wong for valuable technical discussions and guidance on the structure and usage of Qibochem.
 
 \section*{Data and Software Availability}
-All quantum-circuit calculations in this work were performed using a research fork of Qibochem (Git commit b208da6), whose source code is openly available at https://github.com/naythanyeo/qibochem.git. 
+All quantum-circuit calculations in this work were performed using a research fork of Qibochem. The source code is freely available at 
+https://github.com/naythanyeo/qibochem-qse.git in the main-qse branch. 
 The scripts used to run and process the simulations, perform the analyses, and generate the figures reported in this work are available at https://github.com/naythanyeo/qse-practical-analysis.git. 
-The numerical data underlying the reported results, including the raw projected matrices and processed analysis files, are deposited in Figshare at [TBC].
+The numerical data underlying the reported results, including the raw projected matrices and processed analysis files, are deposited in Figshare at https://doi.org/10.6084/m9.figshare.33950287.
 Instructions for accessing the data and reproducing the analyses are provided in the analysis repository.
 
 \clearpage

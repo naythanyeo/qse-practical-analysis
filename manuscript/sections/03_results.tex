@@ -94,7 +94,7 @@ Once the $\mathrm{LUMO}+2$ orbital enters the active space, however, there is an
 This change coincides with an increase in QSE errors to more than $70 \mathrm{mHa}$.
 
 Imidazole provides a complementary example of the same active-orbital dependence. 
-Here, the dominant $S_1$ excitation has $n \rightarrow \pi^{*}$ character, involving the $\mathrm{HOMO}-2$ nonbonding orbital and the $\mathrm{LUMO}$ (\cref{fig:benzene-imidazole-case-studies}).
+Here, the dominant $S_1$ excitation has $n \rightarrow \pi^{*}$ character, involving the $\mathrm{HOMO}-2$ non-bonding orbital and the $\mathrm{LUMO}$ (\cref{fig:benzene-imidazole-case-studies}).
 In $4e4o$ and $4e5o$, where the $\mathrm{HOMO}-2$ is excluded, this dominant single excitation is unavailable and the exact state exhibits stronger multiconfigurational character, with approximately $75\%$ singles and $23\%$ doubles weight. 
 Upon inclusion of $\mathrm{HOMO}-2$ in the $6e5o$ space, the $n \rightarrow \pi^{*}$ excitation becomes directly accessible, and the double-excitation contribution decreases to approximately $14.94\%$.
 This change coincides with a substantial reduction in the QSE error, from approximately $91 \mathrm{mHa}$ to $20.5 \mathrm{mHa}$.
@@ -111,7 +111,7 @@ We therefore compare several UCC-based ansätze with varying levels of expressiv
 \label{sec:ansatz-dependence}
 \input{tables/table1_ansatz_errors}
 
-We find that QSE performance varies with the choice of reference ansatz, with more expressive ansätze generally producing more accurate QSE spectra. 
+We find that QSE performance varies with the choice of reference ansätze, with more expressive ansätze generally producing more accurate QSE spectra. 
 The paired k-UpCCGSDSinglet ansatz restricts excitations to singles and paired doubles. 
 Consequently, this ansatz exhibits the largest errors in the predicted spectrum. 
 While increasing the number of layers from $k=1$ to $k=3$ systematically improves its performance, the ground-state error at $k=3$ remains more than an order of magnitude larger than that of the next best ansatz. 
@@ -126,14 +126,14 @@ For $S_0$, the difference in median error between the paired and unpaired ansät
 This difference can be understood from the composition of the exact CASCI states relative to the VQE reference. 
 
 At the $6e6o$ active space, the exact $S_0$ state has a mean squared overlap of $95\%$ with the optimized VQE reference across the six ansätze considered (\cref{tab:si-vqe-overlap}). 
-The ground-state solution therefore depends much more on the quality of the reference wavefunction, and deficiencies in the reference can only be partially corrected by the remaining QSE directions.
+The ground-state solution therefore depends much more on the quality of the reference wavefunction, and deficiencies in the reference can only be partially corrected within the expanded QSE subspace.
 In contrast, the maximum squared overlap between the VQE reference and any of the excited states considered remains below $2\%$ (\cref{tab:si-vqe-overlap}).
-These states therefore rely predominantly on the additional operator-generated directions, whose greater flexibility can partially compensate for imperfections in the reference and reduce their sensitivity to the choice of ansatz.
+These states therefore rely predominantly on additional operator-generated states beyond the reference, which provide greater flexibility to compensate for imperfections in the reference and reduce their sensitivity to the choice of ansatz.
 
 Beyond spectral accuracy, the choice of reference ansatz also affects the spin purity of the recovered states.
 Spin contamination is observed among the recovered QSE roots, with several higher-energy states exhibiting substantial deviations from the target $S(S+1)$ value, in some cases exceeding 1. 
 These larger deviations are concentrated predominantly at higher energies, whereas the lowest-lying states remain comparatively less affected (\cref{fig:si-severe-spin-roots}).
-Across the ansätze, the more flexible UCCGSD ansatz exhibits the largest degree of spin contamination, whereas the paired ansätze remain nearly spin pure (\cref{fig:si-spin-contaminated-roots}). 
+Across the ansätze, the more flexible UCCGSD ansatz exhibits the largest degree of spin contamination, whereas the paired ansatz remain nearly spin pure (\cref{fig:si-spin-contaminated-roots}). 
 Importantly, we note that imposing spin adaptation at the ansatz level does not necessarily guarantee improved spin purity in the implemented circuit. 
 In particular, UCCSDSinglet exhibits greater spin contamination than UCCSD at low Trotter order, an effect associated with finite-order Trotter errors (\cref{tab:s2-spin-mean-trotter}).
 A more detailed analysis of the spin contamination is provided in \cref{sec:si-spin-purity}.
@@ -180,12 +180,12 @@ We first classify the QSE excitation operators into three groups: occupied numbe
 Each operator generates a corresponding QSE basis state, allowing the eigenvectors of $\mathbf{S}$ to be characterized according to the operator classes from which their components originate (\cref{fig:eigenvector-composition}). 
 
 A clear relationship emerges between the eigenvalue magnitude and the composition of the corresponding eigenvectors. 
-In both the singlet and triplet subspaces, the spectrum contains a well-supported block of eigenvectors with eigenvalues close to unity. 
+In both the singlet and triplet subspaces, the spectrum contains a well-defined block of eigenvectors with eigenvalues close to unity. 
 Across the active spaces considered, these modes are strongly dominated by OV-generated states. 
 In the $6e6o$ active space, for example, OV-generated states account for approximately $95$--$99\%$ of their composition. 
 The singlet block contains $n_{\mathrm{occ}}n_{\mathrm{vir}}$ such eigenvectors, while the triplet block contains $3n_{\mathrm{occ}}n_{\mathrm{vir}}$, corresponding exactly to the number of OV operators in their respective operator pools. 
-The singlet spectrum additionally contains a distinct occupied-number dominated mode, with more than $99.9\%$ number character and a mean eigenvalue of $11.5$ at the $6e6o$ active space. 
-Beyond these well-supported eigenmodes, the eigenvalues decrease rapidly, accompanied by a progressive reduction in the contribution from OV-generated states.
+The singlet spectrum additionally contains a distinct occupied-number dominated mode with more than $99.9\%$ occupied-number weight and a mean eigenvalue of $11.5$ at the $6e6o$ active space. 
+Beyond these well-characterized eigenmodes, the eigenvalues decrease rapidly, accompanied by significant reduction in the contribution from OV-generated states.
 
 
 This behavior can be understood from how the different QSE operators act on the underlying VQE reference. 
@@ -206,12 +206,13 @@ A second source of near-null eigenvalues occurs in the $2e2o$, $2e3o$, and $4e3o
 In those cases, the number of nominal QSE basis states exceeds the dimension of the physically accessible subspace within the relevant spin sector. 
 This results in redundant linear combinations, which manifest as near-null eigenvalues of the overlap matrix $\mathbf{S}$. 
 More generally, this occurs for small active spaces in which the orbital window does not extend beyond $\mathrm{HOMO}\pm1$ and $\mathrm{LUMO}\pm1$. 
-The resulting near-null eigenvalues are therefore not caused by weak operator support alone, but can arise simply from the dimensionality constraint of the many-electron Hilbert space.
+In these cases, the near-null eigenvalues therefore reflect a dimensionality constraint of the many-electron Hilbert space rather than weak support of particular excitation classes.
 
 \subsubsection{Significance of Small Eigenvalues}
 Taken together, these trends reveal a recurring block of comparatively large overlap eigenvalues associated with operator classes whose action on the reference state produces basis states with relatively large weights identified above.
-The corresponding stable dimensions are therefore approximately $1+n_{\mathrm{occ}}n_{\mathrm{vir}}$ for singlets and $3n_{\mathrm{occ}}n_{\mathrm{vir}}$ for triplets, with the remaining basis states progressively less significant. 
+This block comprises of $1+n_{\mathrm{occ}}n_{\mathrm{vir}}$ and $3n_{\mathrm{occ}}n_{\mathrm{vir}}$ stable basis states for singlets and triplets respectively. 
 We term these basis states \textit{stable} because their associated overlap eigenvalues remain consistently of magnitude one or larger. Retaining them therefore does not introduce any strong noise amplification.
+
 
 This naturally raises the question of whether these \textit{stable} basis states alone are sufficient to recover most of the low-energy QSE spectrum. 
 This is of significant interest because a consistently stable rank would provide a natural basis for thresholding, particularly when shot-sampling noise is introduced.
@@ -235,7 +236,7 @@ Unless otherwise stated, $N_{\mathrm{shots}}$ denotes the number of shots alloca
 \begin{figure}[!ht]
     \centering
     \includegraphics[width=\linewidth]{figures/shots/threshold_shot_error_6e6o.pdf}
-    \caption{Mean absolute QSE energy error as a function of the overlap-eigenvalue threshold for the $6e6o$ active space at different shot counts. The dotted line indicates chemical accuracy, and the curves show the trade-off between suppressing sampling-noise amplification and discarding physically relevant subspace directions.}
+    \caption{Mean absolute QSE energy error as a function of the overlap-eigenvalue threshold for the $6e6o$ active space at different shot counts. The dotted line indicates chemical accuracy, and the curves show the trade-off between suppressing sampling-noise amplification and discarding physically relevant subspace eigenmodes.}
     \label{fig:threshold-shot-error}
 \end{figure}
 \Cref{fig:threshold-shot-error} shows a clear minimum in the QSE error as a function of the overlap-eigenvalue threshold, indicating that an optimal degree of regularization exists for each noise level. 
@@ -245,9 +246,9 @@ This behavior reflects the competing effects of thresholding.
 Eigenbases associated with very small overlap eigenvalues are particularly susceptible to noise amplification, such that their contribution to the recovered spectrum can become dominated by statistical error rather than useful physical information. 
 Increasing the threshold initially removes these poorly resolved eigenbases and therefore reduces the QSE error. 
 However, beyond the optimum, further increasing the threshold begins to remove more prominent eigenbases that contain physically important contributions to the QSE subspace, causing the error to increase again. 
-The resulting minimum therefore represents a balance between suppressing noise-amplified directions and retaining sufficient information for accurate spectral recovery (\cref{fig:si-optimal-threshold}).
+The resulting minimum therefore represents a balance between suppressing noise-amplified eigenmodes and retaining sufficient information for accurate spectral recovery (\cref{fig:si-optimal-threshold}).
 
-Increasing the shot count improves the precision of the projected matrix elements and therefore allows progressively smaller overlap eigenvalues to be resolved reliably. Consequently, fewer directions need to be removed, shifting the optimal threshold towards smaller values as the shot count increases.
+Increasing the shot count improves the precision of the projected matrix elements and therefore allows progressively smaller overlap eigenvalues to be resolved reliably. Consequently, fewer eigenmodes need to be removed, shifting the optimal threshold towards smaller values as the shot count increases.
 
 \subsubsection{Active Space Dependence of Shot Noise}
 \begin{figure}[!ht]
@@ -314,12 +315,12 @@ We restricted the operator pool to the OV sector because these excitations are e
 
 As shown in \cref{fig:si-ov-doubles-s1-error-comparison}, augmenting the one-body operator pool with explicit OV double excitations significantly reduces the $S_1$ error across the benchmark, with molecules like Pyrrole improving by over two orders of magnitude. 
 Nevertheless, approximately half the molecules remain above chemical accuracy, with strongly conjugated systems like Octatetraene and Hexatriene retaining errors above $10 \mathrm{mHa}$. 
-This indicates that the restricted OV doubles excitations alone are not sufficient to fully repair the representability gap.
-Additional two-body excitations may therefore be required to provide the missing flexibility, which could be important for strongly multiconfigurational states whose structure is not fully captured by the dominant OV sector alone. 
+This indicates that the restricted OV doubles excitations alone are not sufficient to address the representability gap.
+Additional two-body excitations may therefore be required to provide the missing flexibility, which could be important for strongly multiconfigurational states whose structure is not fully captured by the dominant OV subspace alone. 
 A similar effect is observed for the one-body operator pool, where OV excitations provide the dominant contributions, but non-OV operators still make appreciable contributions toward the generated subspace.  
 
 However, a complete doubles operator pool would substantially enlarge the projected problem and is beyond the scope of the present calculations. 
-Assessing the extent to which the remaining representability errors can be recovered by the full two-body operator manifold is therefore left for future work, particularly in larger and more strongly multiconfigurational active spaces. 
+Assessing the extent to which the remaining representability errors can be recovered by the full two-body operator manifold is therefore an important future work, particularly in larger and more strongly multiconfigurational active spaces. 
 Despite these remaining errors, the present results demonstrate that explicit double-excitation operators can markedly improve QSE representability, supporting higher-rank operator expansions as a promising direction.
 
 \subsubsection{Structure of the Projected Matrices}
@@ -363,7 +364,7 @@ In those studies, sampling uncertainty was modelled by adding random perturbatio
 However, our results suggest that such simplified noise models alone may be insufficient to accurately represent finite-shot QSE, and that future simulations should preserve the correlations induced by the underlying measurement and grouping protocol.
 
 \subsubsection{Outlook for Structure-Aware reconstruction}
-The observations above suggest that finite-shot QSE should not simply be treated as a problem of reconstructing two dense matrices from independent noisy estimates. 
+The results above suggest that finite-shot QSE should not simply be treated as a problem of reconstructing two dense matrices from independent noisy estimates. 
 The corresponding elements of $\mathbf{H}$ and $\mathbf{S}$ are strongly correlated, the statevector matrices exhibit recurring internal structure, and the finite-shot perturbations themselves are correlated through the shared measurement groups. 
 As such, the projected QSE problem is highly structured at both the signal and noise levels.
 
