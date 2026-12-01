@@ -12,7 +12,8 @@ ACTIVE_SPACES = [
     "2e2o", "2e3o", "4e3o", "4e4o", "4e5o",
     "6e5o", "6e6o", "6e7o", "8e7o", "8e8o",
 ]
-BASIS = "sto-3g"
+ACTIVE_SPACES = ["6e6o"]
+BASIS = "cc-pVDZ"
 
 def get_fixed_electron_basis(active_space):
     """
@@ -166,7 +167,8 @@ def main():
         determinant_indices, determinant_bitstrings = get_fixed_electron_basis(active_space)
         num_active_e, num_active_o = parse_active_space(active_space)
         # Match benchmark coverage, not a restriction of the implementation.
-        ansatz_names = list(ANSATZ_FUNCTIONS) if num_active_o <= 6 else ["UCCSD"]
+        # ansatz_names = list(ANSATZ_FUNCTIONS) if num_active_o <= 6 else ["UCCSD"]
+        ansatz_names = ["UCCSD"]
         projection_matrices = {}
 
         # Calculate unique projection matrices once
