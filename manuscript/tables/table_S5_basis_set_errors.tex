@@ -1,0 +1,19 @@
+% Source: notebooks/08_basis_set_sensitivity.ipynb
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Basis-set dependence of singles-only UCCSD-QSE errors in the $6e6o$ active space. Medians are absolute, index-matched energy errors relative to CASCI in the corresponding basis. Counts give the number of molecules out of 28 with errors within chemical accuracy (1 kcal/mol).}
+    \label{tab:si-basis-set-errors}
+    \begin{tabular}{@{}l S[table-format=2.4] c S[table-format=2.4] c@{}}
+        \toprule
+        & \multicolumn{2}{c}{STO-3G} & \multicolumn{2}{c}{cc-pVDZ} \\
+        \cmidrule(lr){2-3} \cmidrule(l){4-5}
+        State & {Median (mHa)} & Within accuracy & {Median (mHa)} & Within accuracy \\
+        \midrule
+        $S_0$ & 0.1433  & 26 & 0.0078 & 28 \\
+        $S_1$ & 23.6906 &  5 & 0.3206 & 18 \\
+        $T_1$ & 2.6299  & 13 & 0.0739 & 27 \\
+        $T_2$ & 2.7791  & 12 & 0.0841 & 24 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
