@@ -847,6 +847,31 @@ def plot_s1_casci_composition(composition_data, molecule):
 # ========================================================
 # Notebook 7: Selected Doubles
 # ========================================================
+def plot_ov_doubles_s1_errors_by_basis(points_by_basis):
+    """Plot (singles-only error, OV-doubles error) pairs in mHa for each basis."""
+    accuracy = 1000 * CHEMICAL_ACCURACY
+    low = high = accuracy
+    figure, ax = plt.subplots(figsize=(6, 5.5), constrained_layout=True)
+    for basis, label, colour, marker in (("sto-3g", "STO-3G", "#377eb8", "o"),
+                                         ("cc-pVDZ", "cc-pVDZ", "#d95f02", "^")):
+        x, y = zip(*points_by_basis[basis])
+        x, y = np.maximum(x, 1e-10), np.maximum(y, 1e-10)
+        low = min(low, x.min(), y.min())
+        high = max(high, x.max(), y.max())
+        ax.scatter(x, y, label=label, color=colour,
+                   marker=marker, s=42, alpha=0.85, edgecolors="white", linewidths=0.5, zorder=3)
+
+    limits = [low / 2, high * 2]
+    ax.set(xscale="log", yscale="log", aspect="equal", xlim=limits, ylim=limits,
+           title="Effect of OV doubles on S1 at 6e6o", xlabel="Singles-only S1 error (mHa)",
+           ylabel="Singles + OV doubles S1 error (mHa)")
+    ax.plot(limits, limits, ":", color="0.4")
+    ax.axvline(accuracy, ls="--", color="0.75", lw=0.8)
+    ax.axhline(accuracy, ls="--", color="0.75", lw=0.8, label="Chemical accuracy")
+    ax.legend(frameon=False)
+    return figure
+
+
 def plot_ov_doubles_s1_error_scatter(pool_comparison):
     """Compare 6e6o UCCSD S1 errors before and after adding OV doubles."""
     chemical_accuracy_mha = 1000 * CHEMICAL_ACCURACY
