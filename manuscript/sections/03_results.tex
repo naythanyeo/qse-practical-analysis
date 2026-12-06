@@ -99,8 +99,31 @@ In $4e4o$ and $4e5o$, where the $\mathrm{HOMO}-2$ is excluded, this dominant sin
 Upon inclusion of $\mathrm{HOMO}-2$ in the $6e5o$ space, the $n \rightarrow \pi^{*}$ excitation becomes directly accessible, and the double-excitation contribution decreases to approximately $14.94\%$.
 This change coincides with a substantial reduction in the QSE error, from approximately $91 \mathrm{mHa}$ to $20.5 \mathrm{mHa}$.
 
-Together, these examples show that active-space-dependent variation in QSE accuracy can be traced to the inclusion of specific orbitals that alter the multiconfigurational character of the target state. 
-This provides a direct explanation for the pronounced changes in representability observed within the same molecule across different active spaces. Our results also point to the fact that the accurate implementation of QSE requires a priori knowledge of relevant orbitals and important excitations. This information may not be available if classical benchmarks are computationally out-of-reach. 
+\subsubsection{Generality of Observed Trends}
+
+\textcolor{red}{
+    The preceding examples demonstrate how the inclusion of specific orbitals can alter the multiconfigurational character of the target state and, consequently, its coverage within the QSE subspace. 
+    To examine the generality of these observations beyond the minimal STO-3G basis set used thus far, we extended our analysis to cc-pVDZ at the $6e6o$ active space.
+    We found that the median absolute QSE error decreases for all four low-lying states with cc-pVDZ (\cref{tab:si-basis-set-errors}).
+    In particular, the median $S_1$ error decreased from $23.69$ to $0.321\,\mathrm{mHa}$, while the number of molecules within chemical accuracy increased from 5 to 18 out of 28.
+    Consistent with our preceding analysis, this improvement is accompanied with with a decrease in the median double-excitation weight of $S_1$ from $8.71\%$ to $2.78\%$. 
+}
+
+\textcolor{red}{
+    These differences can be understood in terms of the greater flexibility afforded by the cc-pVDZ basis set, both radially through its double-zeta description of valence orbitals and angularly through additional polarisation functions. 
+    The resulting changes in molecular orbital character and ordering can substantially alter the excitation character of target states. 
+    In pyrrole, for example, $S_1$ exhibits predominantly $\pi \rightarrow \pi^{*}$ character in STO-3G, with large contributions from the $\mathrm{HOMO-1}$ to $\mathrm{LUMO}$ and $\mathrm{HOMO}$ to $\mathrm{LUMO+1}$ excitations and a total single-excitation weight of $74.43\%$.
+    In cc-pVDZ, however, the $LUMO$ instead exhibits $\sigma^{*}$ character (\cref{fig:si-pyrrole-frontier-mos}) and is essentially orthogonal to its STO-3G counterpart (with a mean squared overlap of $2.3 \times 10^{-36}$).
+    Consequently, the dominant $S_1$ transition now has $\pi \rightarrow \sigma^{*}$ character, with a consierably larger single-excitation weight of $97.59\%$. As a result, the QSE error decreases from $104.41$ to $4.79\,\mathrm{mHa}$.
+}
+
+\textcolor{red}{
+    Taken together, these results reinforce the relationship between the excitation character of the target states and their coverage within the one-body QSE subspace. 
+    Although QSE accuracy can be markedly improved through an appropriate choice of basis set and active space, such a choice may depend on prior knowledge of the relevant molecular orbitals and electronic character of the target states.
+    Such information is likely difficult to obtain for systems where accurate classical electronic structure calculations are computationally prohibitive. 
+    This consideration is particularly relevant to applications such as excited-state molecular dynamics, where the excitation character of the target states may vary substantially especially along distorted geometries. 
+}
+
 
 % Ansatz dependence
 \subsubsection{Reference Ansatz Dependence of QSE Performance}
