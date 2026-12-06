@@ -121,7 +121,9 @@ This change coincides with a substantial reduction in the QSE error, from approx
     Taken together, these results reinforce the relationship between the excitation character of the target states and their coverage within the one-body QSE subspace. 
     Although QSE accuracy can be markedly improved through an appropriate choice of basis set and active space, such a choice may depend on prior knowledge of the relevant molecular orbitals and electronic character of the target states.
     Such information is likely difficult to obtain for systems where accurate classical electronic structure calculations are computationally prohibitive. 
-    This consideration is particularly relevant to applications such as excited-state molecular dynamics, where the excitation character of the target states may vary substantially especially along distorted geometries. 
+    More fundamnetally, even with an appropriate choice orbital space, excited states in strongly correlated regimes may retain substantial double- and higher-rank excitation character. 
+    This consideration is particularly relevant to applications such as excited-state molecular dynamics, where the multiconfigurational character of the target states can become increasingly pronounced as the system explores geometries away from equilibrium \cite{Park2020CorrelatedReview}. 
+    In such cases, improvements in subspace coverage may require a more expressive operator pool rather than modifications to the underlying orbital space alone.
 }
 
 
@@ -315,15 +317,15 @@ Combining these two contributions gives an estimated total shot requirement for 
 % ================================
 \subsection{Scaling and Future Work}
 Taken together, these results point to several challenges that must be addressed before QSE can be extended reliably to larger active spaces. 
-Most fundamentally, the operator-generated subspace must remain sufficiently expressive to represent the target low-energy states, yet the statevector results show a clear degradation in representability as the active space is enlarged.
+Most fundamentally, the operator-generated subspace must remain sufficiently expressive to represent the target low-energy states
 At the same time, the finite-shot calculations reveal a steep increase in measurement requirements with the problem size.
 In the following section, we consider several approaches for addressing these limitations and improving the scalability of QSE. 
 
 \subsubsection{Addition of OV Doubles Operators}
-A major source of the representability errors identified above is insufficient independent support for double-excitation character within the one-body QSE subspace. 
-States with substantial double-excitation contributions can therefore remain poorly represented even in the absence of finite-shot noise. 
-A clear approach is to increase the expressiveness of the generated subspace by introducing explicit double-excitation operators. 
-Here, we examine this possibility at the $6e6o$ active space using an expanded operator pool comprising the original one-body excitations (\crefrange{eq:qse-singlet-operator-definition}{eq:qse-singlet-operator-pool}) together with a restricted set of occupied-to-virtual (OV) double excitations (\crefrange{eq:qse-singlet-ov-doubles-operator}{eq:qse-singlet-ov-doubles-operator-pool}).
+A major source of the subspace coverage errors identified above is insufficient independent support for double-excitation character within the one-body QSE subspace. 
+Importantly, doubles-excitation could remain significant for strongly correlated systems, and these states would remain remain poorly recovered even in the absence of finite-shot noise. 
+A direct approach is to increase the expressiveness of the generated subspace by introducing explicit double-excitation operators. 
+Here, we examine this possibility at the $6e6o$ active space using an expanded operator pool comprising the original one-body excitations (\crefrange{eq:qse-singlet-operator-definition}{eq:qse-singlet-operator-pool}) together with a restricted set of occupied-to-virtual (OV) double excitations (\crefrange{eq:qse-singlet-ov-doubles-operator}{eq:qse-singlet-ov-doubles-operator-pool}) for statevector calcualtions in both the STO-3G and cc-pVDZ basis sets.
 We focus this analysis on $S_1$, as it exhibits the largest representability errors among the low-lying states considered. 
 We restricted the operator pool to the OV sector because these excitations are expected to capture the dominant double-excitation pathways while keeping the calculation computationally tractable.
 
@@ -336,7 +338,7 @@ We restricted the operator pool to the OV sector because these excitations are e
     \label{fig:si-ov-doubles-s1-error-comparison}
 \end{figure}
 
-As shown in \cref{fig:si-ov-doubles-s1-error-comparison}, augmenting the one-body operator pool with explicit OV double excitations significantly reduces the $S_1$ error across the benchmark, with molecules like Pyrrole improving by over two orders of magnitude. 
+As shown in \cref{fig:si-ov-doubles-s1-error-comparison}, augmenting the one-body operator pool with explicit OV double excitations significantly reduces the $S_1$ error across the benchmark, for example, Pyrrole in the STO-3G basis showed improvements of over two orders of magnitude. 
 Nevertheless, approximately half the molecules remain above chemical accuracy, with strongly conjugated systems like Octatetraene and Hexatriene retaining errors above $10 \mathrm{mHa}$. 
 This indicates that the restricted OV doubles excitations alone are not sufficient to address the representability gap.
 Additional two-body excitations may therefore be required to provide the missing flexibility, which could be important for strongly multiconfigurational states whose structure is not fully captured by the dominant OV subspace alone. 
