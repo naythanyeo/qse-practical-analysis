@@ -298,7 +298,12 @@ Perturbation bounds for generalized Hermitian eigenvalue problems relate the gen
 Since the spectral norm is bounded above by the Frobenius norm, the growth of the accumulated matrix perturbation sets a natural upper scale for the resulting QSE energy errors. 
 For the singles-only operator pool used here, the projected-matrix dimension scales as $d \propto n_{\mathrm{orb}}^2$. 
 The empirical dependence in \cref{eq:error-scaling} is therefore consistent with the accumulation of finite-shot perturbations as the projected problems grow.
+
 Although these perturbation bounds do not directly determine the observed error scaling, which also depends on factors such as the conditioning of the retained overlap subspace, the averaged low-energy errors are nevertheless well described by the empirical relationship, as indicated by the high $R^2$ value.
+\textcolor{red}{
+    It should be noted, however, that at sufficiently large active-spaces or low shot counts, the statistical fluacuations may dominate the underlying structure of the projected matrices, such that meaningful information about the target states can no longer be reliably recovered. 
+    In this noise-dominated regime, the eigenvalue errors need not follow the same empirical scaling relationship, as substantially higher shot counts may first be required before the underlying structure of the projected matrices can be reliably resolved.
+}
 
 \subsubsection{Shot Budget Scaling}
 \label{sec:shot-budget-scaling}
@@ -311,6 +316,22 @@ Here, the number of commuting groups was determined by grouping commuting terms 
 
 Combining these two contributions gives an estimated total shot requirement for maintaining an approximately constant finite-shot accuracy as
 \TotalShotScalingEquation
+
+\textcolor{red}{
+    To contextualise these meaurement requirements, we consider the estimated execution time for Acetamide in the $6e6o$ active space. The corresponding UCCSD circuit has a CNOT depth of $8959$, while $39,799$ commuting measurement groups are required to construct the projected singlet matrices. 
+    For Acetamide, $10^5$ shots per commuting group are sufficient to achieve chemical accuracy relative to the statevector QSE energies. 
+    Adopting the two-qubit gate duration of $42,\mathrm{ns}$ reported for Google’s Willow superconducting processor \cite{Acharya2025GoogleWillow}, one single singlet QSE calculation would require approximately $17.3$ days of continuos execution. 
+}
+
+\textcolor{red}{
+    The estimated execution time can be considerably longer for other hardware architectures. 
+    For instance, while trapped-ion processors can offer higher gate fidelities, adopting the two-qubit gate duration of $70,\mathrm{\mu s}$ reported for Quantinuum's Helios processor increases the estimated continuous execution time to approximately $79$ years.
+    We further note that these estimates are delibrately optimistic, neglecting singlet-qubit gate durations, measurement and reset times, and any hardware-specific compilation overheads.
+    Although the individual circuit executions can be parallelised to reduce the wall-clock time, the aggregate shot requirements remain substantial, even for the relatively modest active space considered here.
+}
+
+\subsubsection{Effects of Hardware Noise}
+% Consider hardware noise here
 
 % ================================
 % Section 4: Future Work
